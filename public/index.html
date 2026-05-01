@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Team Task Manager</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Team Task Manager</h1>
+        <p>Secure workspace for team collaboration and progress tracking.</p>
+      </div>
+      <div class="session">
+        <span id="sessionStatus">Not logged in</span>
+      </div>
+    </header>
+    <div id="toast" class="toast"></div>
+
+    <section class="auth-view auth-screen">
+      <article class="auth-hero">
+        <span class="auth-badge">Team Workspace</span>
+        <h2>Build, assign, and deliver faster.</h2>
+        <p>Manage projects with Admin/Member access, real-time status updates, and clear team ownership.</p>
+        <ul class="auth-points">
+          <li>Role-based access control</li>
+          <li>Project and task visibility</li>
+          <li>Fast password recovery</li>
+        </ul>
+      </article>
+
+      <article class="card auth-card polished">
+        <div class="auth-tabs">
+          <button id="showLoginTabBtn" class="auth-tab-btn active">Login</button>
+          <button id="showSignupTabBtn" class="auth-tab-btn">Signup</button>
+          <button id="showForgotTabBtn" class="auth-tab-btn">Forgot Password</button>
+        </div>
+
+        <div id="loginTab" class="auth-tab-content">
+          <h2>Welcome Back</h2>
+          <p class="muted">Sign in to continue to your dashboard.</p>
+          <div class="form-grid">
+            <label>Email <input id="loginEmail" type="email" placeholder="you@company.com" /></label>
+            <label>Password <input id="loginPassword" type="password" placeholder="Enter password" /></label>
+          </div>
+          <div class="actions"><button id="loginBtn">Login</button></div>
+          <p class="muted auth-foot">Use your registered work email and password.</p>
+        </div>
+
+        <div id="signupTab" class="auth-tab-content hidden">
+          <h2>Create Account</h2>
+          <p class="muted">Start as Admin or Member.</p>
+          <div class="form-grid">
+            <label>Name <input id="signupName" placeholder="Full name" /></label>
+            <label>Email <input id="signupEmail" type="email" placeholder="you@company.com" /></label>
+            <label>Password <input id="signupPassword" type="password" placeholder="Minimum 6 characters" /></label>
+            <label
+              >Role
+              <select id="signupRole">
+                <option value="Admin">Admin</option>
+                <option value="Member">Member</option>
+              </select>
+            </label>
+          </div>
+          <div class="actions"><button id="signupBtn">Signup</button></div>
+          <p class="muted auth-foot">Admin can manage projects. Members can update assigned tasks.</p>
+        </div>
+
+        <div id="forgotTab" class="auth-tab-content hidden">
+          <h2>Forgot Password</h2>
+          <p class="muted">Request a reset token and set a new password.</p>
+          <div class="form-grid">
+            <label>Email <input id="forgotEmail" type="email" placeholder="you@company.com" /></label>
+          </div>
+          <div class="actions">
+            <button id="requestResetBtn">Request Reset Token</button>
+          </div>
+          <div class="form-grid">
+            <label>Reset Token <input id="resetToken" placeholder="Paste reset token" /></label>
+            <label>New Password <input id="newPassword" type="password" placeholder="New password" /></label>
+          </div>
+          <div class="actions">
+            <button id="resetPasswordBtn">Reset Password</button>
+          </div>
+          <p id="resetTokenHint" class="muted"></p>
+        </div>
+      </article>
+    </section>
+    <script src="./auth.js"></script>
+  </body>
+</html>

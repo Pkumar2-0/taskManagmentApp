@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Team Task Manager</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Team Task Manager</h1>
+        <p>Dashboard workspace</p>
+      </div>
+      <div class="session">
+        <span id="sessionStatus">Loading session...</span>
+        <button id="logoutBtn" class="secondary">Logout</button>
+      </div>
+    </header>
+    <div id="toast" class="toast"></div>
+
+    <main class="app-shell">
+      <aside class="sidebar">
+        <button class="nav-btn active" data-tab="dashboardTab">Dashboard</button>
+        <button id="projectsNavBtn" class="nav-btn" data-tab="projectsTab">Projects</button>
+        <button class="nav-btn" data-tab="tasksTab">Tasks</button>
+      </aside>
+
+      <section class="content">
+        <div id="dashboardTab" class="tab active">
+          <div class="section-head">
+            <h2>Dashboard</h2>
+            <button id="loadDashboardBtn">Refresh Dashboard</button>
+          </div>
+          <p id="dashboardRoleHint" class="muted">Loading role access...</p>
+          <div class="stats-grid">
+            <article class="stat-card"><h3>Total</h3><p id="statTotal">0</p></article>
+            <article class="stat-card"><h3>Todo</h3><p id="statTodo">0</p></article>
+            <article class="stat-card"><h3>In Progress</h3><p id="statInProgress">0</p></article>
+            <article class="stat-card"><h3>Done</h3><p id="statDone">0</p></article>
+            <article class="stat-card warning"><h3>Overdue</h3><p id="statOverdue">0</p></article>
+          </div>
+          <article class="card">
+            <h3>Upcoming Tasks</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Task</th><th>Project</th><th>Status</th><th>Priority</th><th>Due Date</th>
+                </tr>
+              </thead>
+              <tbody id="upcomingTasksBody">
+                <tr><td colspan="5" class="muted">No data yet.</td></tr>
+              </tbody>
+            </table>
+          </article>
+          <article class="card">
+            <div class="section-head">
+              <h3>My Assigned Projects</h3>
+              <button id="refreshMyProjectsBtn" class="secondary">Refresh Projects</button>
+            </div>
+            <ul id="myProjectsList" class="list">
+              <li class="muted">No assigned projects yet.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div id="projectsTab" class="tab">
+          <article class="card">
+            <h2>Create Project</h2>
+            <p id="projectPermissionHint" class="muted">Only Admin users can create projects.</p>
+            <div class="form-grid">
+              <label>Project Name <input id="projectName" placeholder="Website Redesign" /></label>
+              <label>Project Description <input id="projectDescription" placeholder="Brief description" /></label>
+            </div>
+            <div class="actions">
+              <button id="createProjectBtn">Create Project (Admin)</button>
+              <button id="loadProjectsBtn" class="secondary">Load My Projects</button>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Add Team Member</h3>
+            <p id="memberPermissionHint" class="muted">Only Admin project owners can add team members.</p>
+            <div class="form-grid">
+              <label>Project ID <input id="memberProjectId" type="number" placeholder="Project ID" /></label>
+              <label>Registered Members
+                <select id="memberUserId">
+                  <option value="">Select member</option>
+                </select>
+              </label>
+            </div>
+            <div class="actions"><button id="addMemberBtn">Add Member</button></div>
+            <ul id="registeredMembersList" class="list compact-list">
+              <li class="muted">Member list will appear for Admin.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Projects</h3>
+            <ul id="projectsList" class="list"><li class="muted">No projects loaded.</li></ul>
+          </article>
+        </div>
+
+        <div id="tasksTab" class="tab">
+          <article id="createTaskCard" class="card">
+            <h2>Create Task</h2>
+            <p id="taskCreatePermissionHint" class="muted">Only Admin can create tasks. Members can update status of assigned tasks.</p>
+            <div class="form-grid">
+              <label>Task Title <input id="taskTitle" placeholder="Write API docs" /></label>
+              <label>Details <input id="taskDetails" placeholder="Task details" /></label>
+              <label>Project ID <input id="taskProjectId" type="number" placeholder="Project ID" /></label>
+              <label>Assign To <input id="taskAssignedTo" type="number" placeholder="Optional User ID" /></label>
+              <label>Priority
+                <select id="taskPriority">
+                  <option value="Low">Low</option><option value="Medium">Medium</option><option value="High">High</option>
+                </select>
+              </label>
+              <label>Due Date <input id="taskDueDate" type="date" /></label>
+            </div>
+            <div class="actions"><button id="createTaskBtn">Create Task</button></div>
+          </article>
+          <article id="taskUpdatesCard" class="card">
+            <h3>Task List & Updates</h3>
+            <div class="form-grid">
+              <label>Project ID <input id="taskListProjectId" type="number" placeholder="Project ID" /></label>
+              <label>Task ID <input id="statusTaskId" type="number" placeholder="Task ID" /></label>
+              <label>New Status
+                <select id="statusValue">
+                  <option value="Todo">Todo</option><option value="In Progress">In Progress</option><option value="Done">Done</option>
+                </select>
+              </label>
+            </div>
+            <div class="actions">
+              <button id="loadTasksBtn" class="secondary">Load Tasks</button>
+              <button id="updateStatusBtn">Update Status</button>
+            </div>
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Title</th><th>Status</th><th>Priority</th><th>Assignee</th><th>Due Date</th></tr>
+              </thead>
+              <tbody id="tasksTableBody"><tr><td colspan="6" class="muted">No tasks loaded.</td></tr></tbody>
+            </table>
+          </article>
+        </div>
+
+      </section>
+    </main>
+    <script src="./dashboard.js"></script>
+  </body>
+</html>
